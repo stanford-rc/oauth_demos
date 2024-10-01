@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oauth-demo1"
+version = "0.0.1"
+dependencies = [
+    "authlib"
+    "Flask"
+    "python-dotenv"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oauth-demo1"]
+excude = ["*"]
