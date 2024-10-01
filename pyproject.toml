@@ -5,9 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "oauth-demo1"
 version = "0.0.1"
+requires-python = ">=3.12"
 dependencies = [
-    "authlib",
-    "Flask",
+    "authlib~=1.3.2",
+    "Flask~=3.0.3",
     "python-dotenv",
 ]
 
