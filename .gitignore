@@ -2,6 +2,7 @@
 bin
 lib
 pyvenv.cfg
+oauth_demo1.egg-info
 
 # Ignore editor temp files
 *.swp
