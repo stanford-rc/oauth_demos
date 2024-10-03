@@ -13,8 +13,8 @@ dependencies = [
     "requests",
 ]
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["oauth-demo1"]
-exclude = ["*"]
-namespaces = false
+[tool.setuptools]
+packages = ["oauth_demo1"]
+
+[project.scripts]
+demo = "oauth_demo1:main"
