@@ -8,10 +8,14 @@ The demo shows:
 * How to register an OAuth Client / OIDC Relying Party using Stanford Login's
   SPDB.
 
-* How to use OAuth to authenticate the user with Stanford Login.
+* How to use OAuth to authenticate the user with Stanford Login, using the
+  OAuth Authorization Code flow.
 
 * How to extract the user's information from a combination of the OIDC ID Token
   and the OIDC Userinfo endpoint.
+
+Authlib handles all of the verification checks.  Comments throughout the code
+talk about the checks that Authlib is doing for us.
 
 # Requirements
 
@@ -53,6 +57,8 @@ configure as follows:
 * **Privacy Statement URL**: Leave blank
 
 * **Redirect URIs**: Add the URI `http://localhost:5000/auth`
+  NOTE: On macOS, the operating system uses port 5000 for something, so you
+  might need to pick a different port.
 
 * **Contact Email**: Enter a mailing list email
 
@@ -60,7 +66,7 @@ configure as follows:
 
 * **Description**: Leave this blank
 
-* **Disbale PKCE?**: Check this box
+* **Disbale PKCE?**: Leave un-checked
 
 * **Send these workgroup(s)**: Enter at least one workgroup
 
@@ -139,8 +145,13 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 ```
 
-Browsing to [http://localhost:5000](http://localhost:5000) should take you to
-the "Hello!" message, and prompt you to log in.
+If you want to run the server on a different port, set the `FLASK_SERVER_NAME`
+environment variable to the host & port you want to use.  For example,
+`localhost:5001`.
+
+Browsing to [http://localhost:5000](http://localhost:5000) (or
+[http://localhost:5001](http://localhost:5001), etc.) should take you to the
+"Hello!" message, and prompt you to log in.
 
 Clicking "Please log in" should take you to Stanford Login.  *If you get an
 "Internal Server Error"*, the most likely cause is you did not set the
