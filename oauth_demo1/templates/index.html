@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title>Hello!</title>
+    </head>
+    <body>
+        <p>Hello!</p>
+        {% if g.is_logged_in %}
+        <p>Welcome {{ g.name }} (<a href="mailto:{{ g.email }}">{{ g.sunetid }}</a>)!</p>
+        <p><a title="Add two numbers" href="{{ url_for('page_add_get') }}">Add two numbers</a></p>
+        <p><a title="Log out" href="{{ url_for('page_logout') }}">Log out</a></p>
+        {% else %}
+        <p><a title="Log in" href="{{ url_for('page_login_redirect') }}">Please log in</a></p>
+        {% endif %}
+    </body>
+</html>
